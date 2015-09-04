@@ -47,13 +47,18 @@ The mod_ml module provides the following Apache directives. All directives are a
 >
 >mod_ml feature configuration directives:
 >
->MLDefFieldProc, MLFieldProc, MLOutProc, 
->MLSendLength and MLOutFormat directives
+>MLDefFieldProc, MLFieldProc, MLOutProc, MLSendLength and MLOutFormat directives
 >
 >a processor group consisting of (in order):
 >
 >MLString, MLFeatures, MLVars, MLOutProc and MLOutFormat directives
+>
+> then
+>
 >MLClassResponse directives
+>
+> then
+>
 >MLClassifier or MLPreprocess directives
 >
 >[ more processor groups ]
@@ -130,7 +135,7 @@ Stage: data formatting
 
 Syntax:
 
-`MLFeatures {cgi|uri|header|env|cookie|time|literal|request|auth} {field1 field2 ...} ...`
+`MLFeatures {cgi|uri|header|env|cookie|time|literal|request|auth} {field1 field2 ...}`
 
 Field names of features in the order they should have in the field string. Multiple MLFeatures directives can be used to concatenate groups of fields together. The order of the MLFeatures directives as well as the order of the fields within a specific MLFeatures directive determines the order of the fields in the output string. Features and labels are associated with specific preprocessors, classifiers and class responders as defined by MLPreProcess, MLClassifier and MLClassResponse directives.
 
