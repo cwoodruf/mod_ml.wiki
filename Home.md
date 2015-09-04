@@ -144,7 +144,7 @@ Apart from the field groups described for MLFieldProc, MLFeatures also supports 
 
 * literal - used to insert a literal string into a field string. For example, in vowpal wabbit the | character is important for identifying labels.
 * auth - this is used to specify a password to be sent with the field data to preprocessing, classification or class response scripts. Multiple auth fields can be specified. These are always transformed into “nonces” (short for “number used once”) in the form: nonce=sha1(sha1(password)):salt. The first half of the pair is the sha1 hash of a sha1 hash of the password plus the salt. The second half is the salt. For example:
-nonce=60750304db2314d6c2aa234568ff2e66bda7562a:c58de859b5fd2103f32deea7fa9aa579c87ebca5
+`nonce=60750304db2314d6c2aa234568ff2e66bda7562a:c58de859b5fd2103f32deea7fa9aa579c87ebca5`
 External services are expected to use the salt and their own copy of the password to recreate the feature string.
 
 ### MLVars 
