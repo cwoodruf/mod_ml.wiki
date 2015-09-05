@@ -14,7 +14,7 @@ From the perspective of mod_ml, data analytics tasks can be roughly grouped into
 
 1. data cleanup and formatting - can be done internally with regular expression processing or via external services
 2. data analysis for model creation or logging (preprocessing) - done via external services
-3. data analysis for classification (classification) - done via external services
+3. data analysis for classification - done via external services
 4. the server response to classification (class response) - the server can be set up to change the request, redirect it or invoke external services based on classification results
 
 For stage 1 the inputs are fields. These are possibly cleaned and concatenated into a feature string. The feature string can be formatted by mod_ml in a variety of ways via the MLOutFormat directive.
