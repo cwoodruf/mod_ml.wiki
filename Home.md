@@ -159,10 +159,10 @@ One or more extra variables. These are not sent to the preprocessor or classifie
 
 For example:
 
-`MLFieldProc proc /usr/local/micros2ip.pl time mylatestip`
-`MLFieldProc proc /usr/local/micros2port.pl time mylatestport`
-`MLVars time mylatestip=now mylatestport=now`
-`MLClassifier ip %{time:mylatestip}:%{time:mylatestport}`
+    MLFieldProc proc /usr/local/micros2ip.pl time mylatestip
+    MLFieldProc proc /usr/local/micros2port.pl time mylatestport
+    MLVars time mylatestip=now mylatestport=now
+    MLClassifier ip %{time:mylatestip}:%{time:mylatestport}
 
 would take the current wallclock time and use it to determine which IP address and port to send the feature string to. This allows for in-module load balancing based on variable data. Variable syntax is of the form %{vartype:varname}.
 
