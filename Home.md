@@ -71,7 +71,7 @@ The directives in detail:
 
 Syntax:
 
-`MLEnabled {on|off}`
+    MLEnabled {on|off}
 
 
 Enable or disable mod_ml. Other directives will be read but no processing will be done if set to “off.”
@@ -83,7 +83,7 @@ Stage: data clean up
 
 Syntax:
 
-`MLDefFieldProc|MLOutProc {regex|proc|sock|ip} {string}`
+    MLDefFieldProc|MLOutProc {regex|proc|sock|ip} {string}
 
 
 Default processor for cleaning field data. Data is processed through this field processor if there is no other field specific mapping. 
@@ -110,7 +110,7 @@ Stage: data clean up
 
 Syntax: 
 
-`MLFieldProc {regex|proc|ip|sock} {processor} {cgi|uri|header|env|cookie|time|request} {field1 field2 ...}`
+    MLFieldProc {regex|proc|ip|sock} {processor} {cgi|uri|header|env|cookie|time|request} {field1 field2 ...}
 
 
 Field/processor map. As with MLDefFieldProc raw data from a field is processed through one processor. Only one field cleaner can be mapped to a given field at the moment. The regex, proc, sock or ip all work the same as with MLDefFieldProc. 
@@ -135,7 +135,7 @@ Stage: data formatting
 
 Syntax:
 
-`MLFeatures {cgi|uri|header|env|cookie|time|literal|request|auth} {field1 field2 ...}`
+    MLFeatures {cgi|uri|header|env|cookie|time|literal|request|auth} {field1 field2 ...}
 
 Field names of features in the order they should have in the field string. Multiple MLFeatures directives can be used to concatenate groups of fields together. The order of the MLFeatures directives as well as the order of the fields within a specific MLFeatures directive determines the order of the fields in the output string. Features and labels are associated with specific preprocessors, classifiers and class responders as defined by MLPreProcess, MLClassifier and MLClassResponse directives.
 
@@ -153,7 +153,7 @@ Stage: data formatting
 
 Syntax:
 
-`MLVars {cgi|uri|header|env|cookie|time|literal|request|auth} {field1 field2 ...}`
+    MLVars {cgi|uri|header|env|cookie|time|literal|request|auth} {field1 field2 ...}
 
 One or more extra variables. These are not sent to the preprocessor or classifier but can be used to modify a preprocessor, classifier or class response IP process. 
 
@@ -176,7 +176,7 @@ Stage: data formatting
 
 Syntax:
 
-`MLString “formatted feature string”`
+    MLString “formatted feature string”
 
 The formatted feature string is a combination of string literals and fields in the form %{fieldtype:[name=]field}. This is the best directive to use to produce vowpal wabbit compatible input data. Multiple MLString directives are concatenated together.
 
@@ -186,12 +186,12 @@ Stage: data formatting
 
 Syntax:
 
-`MLSendLength {on|off}`
+    MLSendLength {on|off}
 
 Whether or not to send the length of the feature string before sending the feature string. 
 For example:
 
-`2237 “field1”,”field2”, .... (up to 2237 characters)`
+    2237 “field1”,”field2”, .... (up to 2237 characters)
 
 This directive can be turned on and off for different classifiers and preprocessors as needed. 
 Default is for the length not to be sent.
@@ -202,7 +202,7 @@ Stage: data formatting
 
 Syntax:
 
-`MLOutFormat {raw|quoted|csv|jsonarray|jsonfields}`
+    MLOutFormat {raw|quoted|csv|jsonarray|jsonfields}
 
 How to format the feature string:
 
@@ -222,7 +222,7 @@ Stage: preprocessing / model building / logging
 
 Syntax:
 
-`MLPreProcess {sock|ip|proc} {action}`
+    MLPreProcess {sock|ip|proc} {action}
 
 Process that creates model or does basic data intake. Any preprocessing happens during logging which is the final stage of Apache request processing as such mod_ml does not use returned output from this stage. Also, preprocessing will not affect response time for a specific request as the request has already been completed.
 
@@ -238,7 +238,7 @@ Stage: server response to classification
 
 Syntax:
 
-`MLClassResponse {class} {cgi|uri|header|cookie|env|http|ip|proc|sock} {action [format string]}`
+    MLClassResponse {class} {cgi|uri|header|cookie|env|http|ip|proc|sock} {action [format string]}
 
 What to do based on classification (each directive applied in order seen). These directives are associated with MLClassifier directives that follow them.
 
@@ -254,7 +254,7 @@ Stage: classification
 
 Syntax:
 
-`MLClassifier {sock|ip|proc} {string}`
+    MLClassifier {sock|ip|proc} {string}
 
 Process that returns decisions based on field input. This directive operates the same way as MLPreProcess except that it happens right before content handling (i.e. the content generation phase of Apache’s HTTP request processing model).
 
@@ -266,7 +266,7 @@ Use this directive for debugging. Normal page output will be replaced by debug o
 
 To get extended logging output use (in the main Apache configuration):
 
-`LogLevel trace1`
+    LogLevel trace1
 
 ## Example configuration
 
